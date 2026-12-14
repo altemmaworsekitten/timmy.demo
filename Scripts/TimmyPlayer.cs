@@ -4,6 +4,8 @@ using System.Collections.Generic;
 public partial class TimmyPlayer : CharacterBody2D
 {
 	[Export] public float Speed { get; set; } = 160f;
+	[Export] public float RunMultiplier { get; set; } = 2f;
+	[Export] public Rect2 MapBounds { get; set; } = new(-960, -540, 1920, 1080);
 
 	private static readonly Dictionary<Vector2, StringName> WalkAnim = new()
 	{
@@ -15,20 +17,33 @@ public partial class TimmyPlayer : CharacterBody2D
 	private static readonly StringName IdleAnim = "idle";
 
 	private AnimatedSprite2D _anim;
+	private Camera2D _camera;
 
 	private Vector2 _facing = Vector2.Down;
 
 	public override void _Ready()
 	{
 		_anim = GetNode<AnimatedSprite2D>("AnimatedSprite2D");
+
+		_camera = GetNode<Camera2D>("Camera2D");
+		_camera.LimitLeft = (int)MapBounds.Position.X;
+		_camera.LimitTop = (int)MapBounds.Position.Y;
+		_camera.LimitRight = (int)MapBounds.End.X;
+		_camera.LimitBottom = (int)MapBounds.End.Y;
 	}
 
 	public override void _PhysicsProcess(double delta)
 	{
 		Vector2 input = Input.GetVector("move_left", "move_right", "move_up", "move_down");
+		bool running = Input.GetVector("run_left", "run_right", "run_up", "run_down") != Vector2.Zero;
+		float speedMultiplier = running ? RunMultiplier : 1f;
 
-		Velocity = input * Speed;
+		Velocity = input * Speed * speedMultiplier;
 		MoveAndSlide();
+
+		GlobalPosition = GlobalPosition.Clamp(MapBounds.Position, MapBounds.End);
+
+		_anim.SpeedScale = speedMultiplier;
 
 		if (input == Vector2.Zero)
 		{

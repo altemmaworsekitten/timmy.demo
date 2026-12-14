@@ -1,3 +1,3 @@
 # Why framed?
 
-Оказывается в godot по другому реализована система нарезания спрайтов, из за этого пришлось подогнать картинки под резку.
+It turns out Godot implements sprite slicing differently, so the images had to be adjusted to fit the slicing grid.

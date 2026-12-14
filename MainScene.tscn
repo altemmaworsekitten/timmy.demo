@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://ca2mg5rpjnlxb"]
 
 [ext_resource type="Texture2D" uid="uid://catccdfe1m5wt" path="res://Assets/Sprite/Timmy/frames/walk_grid.png" id="1_rpqi1"]
+[ext_resource type="Script" uid="uid://c0ru8s5cg7pvx" path="res://Scripts/TimmyPlayer.cs" id="1_uxrcv"]
 [ext_resource type="Texture2D" uid="uid://bp3v3yr85maxv" path="res://Assets/Sprite/Timmy/frames/walkBackward_grid.png" id="2_uxrcv"]
 [ext_resource type="Texture2D" uid="uid://cc6s135jdddvs" path="res://Assets/Sprite/Timmy/frames/walkingForward_grid.png" id="3_rf2cd"]
 
@@ -229,6 +230,7 @@ animations = [{
 [node name="main" type="Node2D" unique_id=2032916629]
 
 [node name="Timmy_player" type="CharacterBody2D" parent="." unique_id=420563801]
+script = ExtResource("1_uxrcv")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Timmy_player" unique_id=1529009088]
 position = Vector2(1, 9.5)
