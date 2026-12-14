@@ -4,6 +4,9 @@
 [ext_resource type="Texture2D" uid="uid://bp3v3yr85maxv" path="res://Assets/Sprite/Timmy/frames/walkBackward_grid.png" id="2_uxrcv"]
 [ext_resource type="Texture2D" uid="uid://cc6s135jdddvs" path="res://Assets/Sprite/Timmy/frames/walkingForward_grid.png" id="3_rf2cd"]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rpqi1"]
+size = Vector2(144, 271)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_a814b"]
 atlas = ExtResource("1_rpqi1")
 region = Rect2(640, 0, 320, 320)
@@ -225,12 +228,16 @@ animations = [{
 
 [node name="main" type="Node2D" unique_id=2032916629]
 
-[node name="Timmy_player" type="Sprite2D" parent="." unique_id=849945944]
-region_rect = Rect2(797.5997, 191.69995, 195.80005, 310.20004)
+[node name="Timmy_player" type="CharacterBody2D" parent="." unique_id=420563801]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Timmy_player" unique_id=1529009088]
+position = Vector2(1, 9.5)
+shape = SubResource("RectangleShape2D_rpqi1")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Timmy_player" unique_id=493217908]
 sprite_frames = SubResource("SpriteFrames_3mqji")
 animation = &"idle"
+frame_progress = 0.33196902
 
 [node name="Camera2D" type="Camera2D" parent="Timmy_player" unique_id=689194813]
 position_smoothing_enabled = true
