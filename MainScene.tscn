@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://ca2mg5rpjnlxb"]
+
+[ext_resource type="Texture2D" uid="uid://n1phksrurih0" path="res://Assets/Sprite/Timmy/walk.png" id="1_3mqji"]
+
+[node name="main" type="Node2D" unique_id=2032916629]
+
+[node name="Timmy_player" type="Sprite2D" parent="." unique_id=849945944]
+texture = ExtResource("1_3mqji")
+region_enabled = true
+region_rect = Rect2(797.5997, 191.69995, 195.80005, 310.20004)
+
+[node name="Camera2D" type="Camera2D" parent="Timmy_player" unique_id=689194813]
+position_smoothing_enabled = true
