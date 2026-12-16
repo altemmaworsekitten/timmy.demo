@@ -21,7 +21,7 @@
 [ext_resource type="PackedScene" path="res://Scenes/UI.tscn" id="19_ui"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_rpqi1"]
-size = Vector2(144, 271)
+size = Vector2(60, 120)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_a814b"]
 atlas = ExtResource("1_rpqi1")
@@ -252,15 +252,17 @@ point_count = 4
 script = ExtResource("4_main")
 
 [node name="Timmy_player" type="CharacterBody2D" parent="." groups=["player"] unique_id=420563801]
+z_index = 1
 collision_layer = 2
 collision_mask = 5
 script = ExtResource("1_uxrcv")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Timmy_player" unique_id=1529009088]
-position = Vector2(1, 9.5)
+position = Vector2(0, 0)
 shape = SubResource("RectangleShape2D_rpqi1")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Timmy_player" unique_id=493217908]
+scale = Vector2(0.45, 0.45)
 sprite_frames = SubResource("SpriteFrames_3mqji")
 animation = &"idle"
 frame_progress = 0.33196902
