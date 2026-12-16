@@ -1,0 +1,19 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Texture2D" path="res://Assets/Sprite/World/speed.png" id="1_speed"]
+[ext_resource type="Script" path="res://Scripts/PickupItem.cs" id="2_pickup"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_speed"]
+radius = 24.0
+
+[node name="SpeedPickup" type="Area2D"]
+collision_layer = 8
+collision_mask = 2
+script = ExtResource("2_pickup")
+ItemType = "speed"
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_speed")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_speed")

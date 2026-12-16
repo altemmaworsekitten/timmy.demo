@@ -1,0 +1,102 @@
+[gd_scene load_steps=14 format=3]
+
+[ext_resource type="Script" path="res://Scripts/Hud.cs" id="1_hud"]
+[ext_resource type="Texture2D" path="res://Assets/Sprite/UI/bar_red.png" id="2_red"]
+[ext_resource type="Texture2D" path="res://Assets/Sprite/UI/bar_blue.png" id="3_blue"]
+[ext_resource type="Texture2D" path="res://Assets/Sprite/UI/bar_frame.png" id="4_frame"]
+[ext_resource type="Texture2D" path="res://Assets/Sprite/World/coin.png" id="5_coin"]
+[ext_resource type="Texture2D" path="res://Assets/Sprite/UI/arrow_left.png" id="6_al"]
+[ext_resource type="Texture2D" path="res://Assets/Sprite/UI/arrow_left_pressed.png" id="7_alp"]
+[ext_resource type="Texture2D" path="res://Assets/Sprite/UI/arrow_right.png" id="8_ar"]
+[ext_resource type="Texture2D" path="res://Assets/Sprite/UI/arrow_right_pressed.png" id="9_arp"]
+[ext_resource type="Texture2D" path="res://Assets/Sprite/UI/arrow_up.png" id="10_au"]
+[ext_resource type="Texture2D" path="res://Assets/Sprite/UI/arrow_up_pressed.png" id="11_aup"]
+[ext_resource type="Texture2D" path="res://Assets/Sprite/UI/arrow_down.png" id="12_ad"]
+[ext_resource type="Texture2D" path="res://Assets/Sprite/UI/arrow_down_pressed.png" id="13_adp"]
+
+[node name="UI" type="Control"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("1_hud")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="HP_DP" type="HBoxContainer" parent="CanvasLayer"]
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 216.0
+offset_bottom = 144.0
+
+[node name="health_bar" type="TextureProgressBar" parent="CanvasLayer/HP_DP"]
+custom_minimum_size = Vector2(24, 128)
+fill_mode = 3
+texture_under = ExtResource("4_frame")
+texture_over = ExtResource("4_frame")
+texture_progress = ExtResource("2_red")
+value = 50.0
+
+[node name="health_label" type="Label" parent="CanvasLayer/HP_DP"]
+theme_override_font_sizes/font_size = 20
+text = "100"
+
+[node name="shield_bar" type="TextureProgressBar" parent="CanvasLayer/HP_DP"]
+custom_minimum_size = Vector2(24, 128)
+fill_mode = 3
+texture_under = ExtResource("4_frame")
+texture_over = ExtResource("4_frame")
+texture_progress = ExtResource("3_blue")
+value = 50.0
+
+[node name="shield_label" type="Label" parent="CanvasLayer/HP_DP"]
+theme_override_font_sizes/font_size = 20
+text = "0"
+
+[node name="Items" type="HBoxContainer" parent="CanvasLayer"]
+offset_left = 16.0
+offset_top = 156.0
+offset_right = 116.0
+offset_bottom = 196.0
+
+[node name="Logos" type="VBoxContainer" parent="CanvasLayer/Items"]
+
+[node name="coin" type="TextureRect" parent="CanvasLayer/Items/Logos"]
+custom_minimum_size = Vector2(32, 32)
+stretch_mode = 4
+texture = ExtResource("5_coin")
+
+[node name="Labels" type="VBoxContainer" parent="CanvasLayer/Items"]
+
+[node name="coin" type="Label" parent="CanvasLayer/Items/Labels"]
+theme_override_font_sizes/font_size = 20
+text = "0"
+
+[node name="Buttons" type="Node2D" parent="CanvasLayer"]
+
+[node name="LeftArrow" type="TouchScreenButton" parent="CanvasLayer/Buttons"]
+position = Vector2(24, 940)
+texture_normal = ExtResource("6_al")
+texture_pressed = ExtResource("7_alp")
+passby_press = true
+action = &"ui_left"
+
+[node name="RightArrow" type="TouchScreenButton" parent="CanvasLayer/Buttons"]
+position = Vector2(150, 940)
+texture_normal = ExtResource("8_ar")
+texture_pressed = ExtResource("9_arp")
+passby_press = true
+action = &"ui_right"
+
+[node name="UpArrow" type="TouchScreenButton" parent="CanvasLayer/Buttons"]
+position = Vector2(87, 870)
+texture_normal = ExtResource("10_au")
+texture_pressed = ExtResource("11_aup")
+passby_press = true
+action = &"ui_up"
+
+[node name="DownArrow" type="TouchScreenButton" parent="CanvasLayer/Buttons"]
+position = Vector2(87, 1010)
+texture_normal = ExtResource("12_ad")
+texture_pressed = ExtResource("13_adp")
+passby_press = true
+action = &"ui_down"
