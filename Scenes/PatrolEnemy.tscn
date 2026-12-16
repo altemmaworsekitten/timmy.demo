@@ -1,0 +1,19 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="PackedScene" path="res://Scenes/Cyclops.tscn" id="1_cyclops"]
+[ext_resource type="Script" path="res://Scripts/EnemyPatrol.cs" id="2_patrol"]
+
+[sub_resource type="Curve2D" id="Curve2D_patrol"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, -160, -96, 0, 0, 0, 0, 160, -96, 0, 0, 0, 0, 160, 96, 0, 0, 0, 0, -160, 96)
+}
+
+[node name="EnemyPath" type="Path2D"]
+curve = SubResource("Curve2D_patrol")
+
+[node name="EnemyPatrol" type="PathFollow2D" parent="."]
+rotates = false
+loop = false
+script = ExtResource("2_patrol")
+
+[node name="Cyclops" parent="EnemyPatrol" instance=ExtResource("1_cyclops")]
