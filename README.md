@@ -2,7 +2,7 @@
 
 2D demo made with Godot 4 + C#
 
-**Version: 0.1.0** · Godot 4.8 (.NET) · C#
+**Version: 0.2.0** · Godot 4.8 (.NET) · C#
 
 ## Controls
 
@@ -12,6 +12,14 @@
 | Run | `Shift` + `W` `A` `S` `D` |
 
 Movement is eight-directional (`Input.GetVector` normalizes diagonals). The animation is picked by the dominant axis: left/right uses `walk` with `FlipH` for left, down uses `walk_forward`, up uses `walk_backward`, and standing uses `idle`. Running reuses `walk` sped up through `SpeedScale`.
+
+## World
+
+The level is a dungeon built from a `TileMapLayer` with a `TileSet` physics layer on wall tiles. Chests and barrels (`StaticBody2D`) block movement, a crate (`RigidBody2D`) can be pushed around. Spikes (`Area2D`) deal 20 damage on touch, cyclops guards (`CharacterBody2D` + `AttackZone`) deal 10 when you come close, and a patrolling cyclops walks its `Path2D` route back and forth.
+
+Pickups share one `PickupItem` script with an `ItemType` export: coins (+10 score), health potions (+20 HP), shields (+10), speed boosts (5 s). They float with a `Tween` and dissolve on pickup.
+
+The HUD (`UI.tscn`, `Control + CanvasLayer`) tracks health, shield and score through the player's `StatsChanged` signal. The game starts in `MainMenu.tscn`; dying opens `GameOver.tscn` with Retry / Main Menu, driven by a `GameState` enum.
 
 
 ## Running
