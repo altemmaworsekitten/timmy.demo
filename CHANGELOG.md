@@ -14,7 +14,6 @@
 - Враги: неподвижные стражи (`CharacterBody2D` + дочерняя `AttackZone`, 10 урона) и патрульный на `Path2D/PathFollow2D` (туда-обратно, со своей зоной атаки).
 - Универсальный `PickupItem` с `[Export] ItemType`: монеты (+10 счёт), зелья лечения (+20 HP), щиты (+10), ускорение (на 5 с); Tween-парение и растворение при подборе.
 - HUD `UI.tscn`: `Control + CanvasLayer`, `TextureProgressBar` HP/щит, счёт монет; обновление по сигналу `StatsChanged`.
-- Сенсорные стрелки `TouchScreenButton` (`ui_*`, `Passby Press`).
 - Игровой цикл: `enum GameState`, главное меню `MainMenu.tscn` (Start game / Exit), экран `GameOver.tscn` (Retry / Main Menu); главная сцена проекта — меню. Смерть героя ведёт на экран поражения по сигналу `Died`.
 
 ## [0.1.0] - 2026-12-14
