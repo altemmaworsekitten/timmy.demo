@@ -1,27 +1,27 @@
 # Changelog
 
-Все заметные изменения проекта. Формат основан на [Keep a Changelog](https://keepachangelog.com/ru/), версии — по [SemVer](https://semver.org/lang/ru/).
+All notable changes to this project. The format is based on [Keep a Changelog](https://keepachangelog.com/en/), and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [0.2.0] - 2026-12-16
 
-### Добавлено
+### Added
 
-- Карта подземелья: TileMapLayer с TileSet, у тайлов стен настроен Physics Layer (герой не проходит сквозь стены).
-- Имена 2D-физических слоёв в Project Settings: `walls` / `player` / `enemies` / `coins`.
-- Твёрдые объекты: сундуки и бочки (`StaticBody2D`), толкаемый ящик (`RigidBody2D`, без гравитации).
-- Здоровье героя: `MaxHealth`, `TakeDamage()`, `Die()`; шипы (`Area2D` + `BodyEntered`) наносят 20 урона.
-- Группа `player` у героя для проверки в ловушках и HUD.
-- Враги: неподвижные стражи (`CharacterBody2D` + дочерняя `AttackZone`, 10 урона) и патрульный на `Path2D/PathFollow2D` (туда-обратно, со своей зоной атаки).
-- Универсальный `PickupItem` с `[Export] ItemType`: монеты (+10 счёт), зелья лечения (+20 HP), щиты (+10), ускорение (на 5 с); Tween-парение и растворение при подборе.
-- HUD `UI.tscn`: `Control + CanvasLayer`, `TextureProgressBar` HP/щит, счёт монет; обновление по сигналу `StatsChanged`.
-- Игровой цикл: `enum GameState`, главное меню `MainMenu.tscn` (Start game / Exit), экран `GameOver.tscn` (Retry / Main Menu); главная сцена проекта — меню. Смерть героя ведёт на экран поражения по сигналу `Died`.
+- Dungeon map: a `TileMapLayer` with a `TileSet` whose wall tiles have a Physics Layer (the hero no longer walks through walls).
+- Named 2D physics layers in Project Settings: `walls` / `player` / `enemies` / `coins`.
+- Solid objects: chests and barrels (`StaticBody2D`), a pushable crate (`RigidBody2D`, no gravity).
+- Hero health: `MaxHealth`, `TakeDamage()`, `Die()`; spikes (`Area2D` + `BodyEntered`) deal 20 damage.
+- A `player` group on the hero, used by traps and the HUD.
+- Enemies: standing cyclops guards (`CharacterBody2D` + child `AttackZone`, 10 damage) and a patrolling cyclops on `Path2D/PathFollow2D` (back and forth, with its own attack zone).
+- A universal `PickupItem` with an `[Export] ItemType`: coins (+10 score), health potions (+20 HP), shields (+10), speed boosts (5 s); floating and dissolve animations via `Tween`.
+- HUD `UI.tscn`: `Control + CanvasLayer`, HP/shield `TextureProgressBar`, coin score; refreshed through the `StatsChanged` signal.
+- Game loop: a `GameState` enum, a main menu `MainMenu.tscn` (Start game / Exit), a `GameOver.tscn` screen (Retry / Main Menu); the project's main scene is now the menu. The hero's death opens the defeat screen through the `Died` signal.
 
 ## [0.1.0] - 2026-12-14
 
-### Добавлено
+### Added
 
-- Ходьба в четырёх направлениях с выбором анимации: `walk`, `walk_forward`, `walk_backward`, `idle`.
-- Бег по `Shift` с ускорением скорости и анимации (`RunMultiplier`, `SpeedScale`).
-- Отражение спрайта (`FlipH`) при движении влево.
-- `Camera2D` с Position Smoothing и коллизия игрока.
-- Input Map: `move_*` и `run_*` на `WASD` и `Shift + WASD`.
+- Four-directional walking with animation selection: `walk`, `walk_forward`, `walk_backward`, `idle`.
+- Running with `Shift` (faster speed and animation via `RunMultiplier`, `SpeedScale`).
+- Sprite mirroring (`FlipH`) when moving left.
+- `Camera2D` with position smoothing and player collision.
+- Input Map: `move_*` and `run_*` bound to `WASD` and `Shift + WASD`.

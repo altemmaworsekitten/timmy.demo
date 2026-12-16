@@ -77,7 +77,7 @@ public partial class TimmyPlayer : CharacterBody2D
 	public void TakeDamage(int amount)
 	{
 		_health -= amount;
-		GD.Print($"Здоровье: {_health}");
+		GD.Print($"Health: {_health}");
 		UpdateStats();
 		if (_health <= 0)
 			Die();
@@ -85,7 +85,7 @@ public partial class TimmyPlayer : CharacterBody2D
 
 	private void Die()
 	{
-		GD.Print("Игрок погиб!");
+		GD.Print("Player died!");
 		EmitSignal(SignalName.Died);
 	}
 
@@ -97,7 +97,7 @@ public partial class TimmyPlayer : CharacterBody2D
 	public void AddScore(int amount)
 	{
 		Score += amount;
-		GD.Print($"Ваш счёт: {Score}");
+		GD.Print($"Score: {Score}");
 		UpdateStats();
 	}
 
