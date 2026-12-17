@@ -37,3 +37,6 @@ Format: `MAJOR.MINOR.PATCH` ([SemVer](https://semver.org/)), `0.x.y` while the p
 - `MAJOR` +1: a finished, playable build of the game
 
 ## License
+- Code (`Scripts/`, `*.csproj`, `project.godot`): MIT (`LICENSE`), copyright 2026 altemmaworsekitten
+- Art and scenes (`Assets/`, `Scenes/`): CC BY 4.0 (`LICENSE-ART.md`)
+- Engine: Godot 4.8 — MIT (https://godotengine.org/license)
