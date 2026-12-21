@@ -7,6 +7,7 @@ public partial class TimmyPlayer : CharacterBody2D
 	[Export] public float RunMultiplier { get; set; } = 2f;
 	[Export] public Rect2 MapBounds { get; set; } = new(-960, -540, 1920, 1080);
 	[Export] public int MaxHealth { get; set; } = 100;
+	[Export] public double InvulnerabilityDuration { get; set; } = 1.0;
 
 	[Signal] public delegate void StatsChangedEventHandler();
 	[Signal] public delegate void DiedEventHandler();
@@ -15,6 +16,12 @@ public partial class TimmyPlayer : CharacterBody2D
 	public int Health => _health;
 	public int Score { get; private set; }
 	public int Shield { get; private set; }
+
+	private double _invulnerabilityRemaining;
+	public bool IsInvulnerable => _invulnerabilityRemaining > 0.0;
+
+	private double _speedBoostRemaining;
+	public double SpeedBoostRemaining => _speedBoostRemaining;
 
 	private static readonly Dictionary<Vector2, StringName> WalkAnim = new()
 	{
@@ -45,6 +52,13 @@ public partial class TimmyPlayer : CharacterBody2D
 
 	public override void _PhysicsProcess(double delta)
 	{
+		if (_invulnerabilityRemaining > 0.0)
+		{
+			_invulnerabilityRemaining -= delta;
+			if (_invulnerabilityRemaining < 0.0)
+				_invulnerabilityRemaining = 0.0;
+		}
+
 		Vector2 input = Input.GetVector("move_left", "move_right", "move_up", "move_down");
 		bool running = Input.GetVector("run_left", "run_right", "run_up", "run_down") != Vector2.Zero;
 		float speedMultiplier = running ? RunMultiplier : 1f;
@@ -67,6 +81,16 @@ public partial class TimmyPlayer : CharacterBody2D
 		}
 	}
 
+	public override void _Process(double delta)
+	{
+		if (_speedBoostRemaining <= 0.0)
+			return;
+
+		_speedBoostRemaining -= delta;
+		if (_speedBoostRemaining < 0.0)
+			_speedBoostRemaining = 0.0;
+	}
+
 	private static Vector2 SnapDirection(Vector2 v)
 	{
 		if (Mathf.Abs(v.X) >= Mathf.Abs(v.Y))
@@ -76,7 +100,11 @@ public partial class TimmyPlayer : CharacterBody2D
 
 	public void TakeDamage(int amount)
 	{
-		_health -= amount;
+		if (IsInvulnerable)
+			return;
+
+		_health = Mathf.Max(_health - amount, 0);
+		_invulnerabilityRemaining = InvulnerabilityDuration;
 		GD.Print($"Health: {_health}");
 		UpdateStats();
 		if (_health <= 0)
@@ -113,11 +141,21 @@ public partial class TimmyPlayer : CharacterBody2D
 		UpdateStats();
 	}
 
+	private float _speedBonus = 50f;
+
 	public async void BoostSpeed(double duration)
 	{
-		Speed += 50;
+		_speedBoostRemaining = duration;
+		Speed += _speedBonus;
+		GD.Print($"Speed boost: {duration:0.0}s (+{_speedBonus})");
+		UpdateStats();
 		await ToSignal(GetTree().CreateTimer(duration), SceneTreeTimer.SignalName.Timeout);
-		Speed -= 50;
+		if (Mathf.Abs(_speedBoostRemaining) < 0.0001f)
+		{
+			Speed -= _speedBonus;
+			GD.Print($"Speed boost ended (speed back to {Speed})");
+			UpdateStats();
+		}
 	}
 
 	private void Play(StringName animName)

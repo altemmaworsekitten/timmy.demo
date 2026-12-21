@@ -10,16 +10,17 @@
 | --- | --- |
 | Walk | `W` `A` `S` `D` |
 | Run | `Shift` + `W` `A` `S` `D` |
+| Pause / resume | `Esc` |
 
 Movement is eight-directional (`Input.GetVector` normalizes diagonals). The animation is picked by the dominant axis: left/right uses `walk` with `FlipH` for left, down uses `walk_forward`, up uses `walk_backward`, and standing uses `idle`. Running reuses `walk` sped up through `SpeedScale`.
 
 ## World
 
-The level is a dungeon built from a `TileMapLayer` with a `TileSet` physics layer on wall tiles. Chests and barrels (`StaticBody2D`) block movement, a crate (`RigidBody2D`) can be pushed around. Spikes (`Area2D`) deal 20 damage on touch, cyclops guards (`CharacterBody2D` + `AttackZone`) deal 10 when you come close, and a patrolling cyclops walks its `Path2D` route back and forth.
+The level is a dungeon built from a `TileMapLayer` with a `TileSet` physics layer on wall tiles. Chests and barrels (`StaticBody2D`) block movement, a crate (`RigidBody2D`) can be pushed around. Spikes (`Area2D`) deal 20 damage on touch, acid traps (`Scenes/AcidTrap.tscn`) deal 5 damage once and then disappear, cyclops guards (`CharacterBody2D` + `AttackZone`) deal 10 when you come close, and a patrolling cyclops walks its `Path2D` route back and forth. After a hit the hero is briefly invulnerable (`TimmyPlayer.InvulnerabilityDuration`, 1 s by default), so the same hazard cannot land again during that window.
 
-Pickups share one `PickupItem` script with an `ItemType` export: coins (+10 score), health potions (+20 HP), shields (+10), speed boosts (5 s). They float with a `Tween` and dissolve on pickup.
+Pickups share one `PickupItem` script with an `ItemType` export: coins (+10 score), health potions (+20 HP), shields (+10), speed boosts (5 s). They float with a `Tween` and dissolve on pickup. A speed boost adds 50 to `TimmyPlayer.Speed` for 5 s and is cleared when it expires; the HUD shows `Speed: X.Xs` only while a boost is active.
 
-The HUD (`UI.tscn`, `Control + CanvasLayer`) tracks health, shield and score through the player's `StatsChanged` signal. The game starts in `MainMenu.tscn`; dying opens `GameOver.tscn` with Retry / Main Menu, driven by a `GameState` enum.
+The HUD (`UI.tscn`, `Control + CanvasLayer`) tracks health, shield and score through the player's `StatsChanged` signal; the bars are scaled to 100. The game starts in `MainMenu.tscn`; dying stores the final coin score in `GameStats.FinalScore`, opens `GameOver.tscn`, which shows it and offers Retry / Main Menu, driven by a `GameState` enum. `Esc` pauses and resumes the game through `PauseHandler`, which toggles `SceneTree.paused`; while paused a full-screen `PauseOverlay` is shown (it keeps processing input so `Esc` resumes).
 
 
 ## Running

@@ -2,6 +2,16 @@
 
 All notable changes to this project. The format is based on [Keep a Changelog](https://keepachangelog.com/en/), and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+
+- Acid traps: `Scenes/AcidTrap.tscn` + `Scripts/AcidTrap.cs`, an `Area2D` hazard that deals 5 damage on contact, triggers only once and then disappears; three traps are placed in the level.
+- Player invulnerability: `TimmyPlayer.TakeDamage()` ignores damage during a short window after a hit (`InvulnerabilityDuration`, 1 s by default), tracked by `IsInvulnerable`.
+- Speed-boost timer: `TimmyPlayer.SpeedBoostRemaining` counts down the active boost and the HUD (`UI.tscn` + `Hud.cs`) shows `Speed: X.Xs` only while a boost is active.
+- Game Over score: the final coin score is stored in `GameStats.FinalScore` on death and displayed by `GameOver.tscn` / `GameOver.cs`.
+- Pause: `Scripts/PauseHandler.cs` toggles `SceneTree.paused` with `Esc` and shows/hides the `PauseOverlay` pause UI in `UI.tscn`.
+
 ## [0.2.0] - 2026-12-16
 
 ### Added

@@ -19,6 +19,8 @@
 [ext_resource type="Script" path="res://Scripts/EnemyStanding.cs" id="17_6dw4c"]
 [ext_resource type="PackedScene" path="res://Scenes/PatrolEnemy.tscn" id="18_cxdnd"]
 [ext_resource type="PackedScene" path="res://Scenes/UI.tscn" id="19_ui"]
+[ext_resource type="PackedScene" path="res://Scenes/AcidTrap.tscn" id="20_acid"]
+[ext_resource type="Script" path="res://Scripts/PauseHandler.cs" id="21_pause"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_rpqi1"]
 size = Vector2(60, 120)
@@ -394,3 +396,16 @@ position = Vector2(0, -350)
 curve = SubResource("Curve2D_patrol")
 
 [node name="UI" parent="." instance=ExtResource("19_ui")]
+
+[node name="AcidTrap" type="Area2D" parent="." unique_id=800000001 instance=ExtResource("20_acid")]
+position = Vector2(600, 100)
+
+[node name="AcidTrap2" type="Area2D" parent="." unique_id=800000002 instance=ExtResource("20_acid")]
+position = Vector2(-600, -100)
+
+[node name="AcidTrap3" type="Area2D" parent="." unique_id=800000003 instance=ExtResource("20_acid")]
+position = Vector2(100, 500)
+
+[node name="PauseHandler" type="Node" parent="." unique_id=800000004]
+process_mode = 3
+script = ExtResource("21_pause")

@@ -28,6 +28,10 @@ offset_bottom = 80.0
 theme_override_font_sizes/font_size = 28
 text = "You lost!"
 
+[node name="ScoreLabel" type="Label" parent="VBoxContainer"]
+theme_override_font_sizes/font_size = 24
+text = "Coins: 0"
+
 [node name="RetryButton" type="Button" parent="VBoxContainer"]
 custom_minimum_size = Vector2(200, 40)
 text = "Retry"

@@ -1,3 +1,4 @@
+using System;
 using Godot;
 
 public partial class GameOver : Control
@@ -6,6 +7,10 @@ public partial class GameOver : Control
 	{
 		GetNode<Button>("VBoxContainer/RetryButton").Pressed += OnRetryPressed;
 		GetNode<Button>("VBoxContainer/MainMenuButton").Pressed += OnMainMenuPressed;
+
+		int score = GameStats.FinalScore >= 0 ? GameStats.FinalScore : 0;
+		GetNode<Label>("VBoxContainer/ScoreLabel").Text = $"Coins: {score}";
+		GD.Print($"[gameover] final score = {GameStats.FinalScore}");
 	}
 
 	private void OnRetryPressed()
