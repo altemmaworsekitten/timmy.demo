@@ -12,6 +12,18 @@ All notable changes to this project. The format is based on [Keep a Changelog](h
 - Game Over score: the final coin score is stored in `GameStats.FinalScore` on death and displayed by `GameOver.tscn` / `GameOver.cs`.
 - Pause: `Scripts/PauseHandler.cs` toggles `SceneTree.paused` with `Esc` and shows/hides the `PauseOverlay` pause UI in `UI.tscn`.
 
+## [0.4.0] - 2026-12-23
+
+### Added
+
+- Multiplayer: `NetworkManager` autoload with `HostGame`/`JoinGame` (ENet, port 7777) and server-side spawning through `MultiplayerSpawner`; `NetworkLevel` wires the level's `Players` container.
+- `Scenes/Player.tscn` — a replicated player scene with `MultiplayerSynchronizer` for position; the level no longer hard-codes `Timmy_player`.
+- Per-client authority: each peer simulates only its own player (`IsLocal`), camera is enabled only for the local player, hazards/pickups affect the local player only.
+- `NetworkAction` RPC (`any_peer`, reliable) with a server-side sender-id check and a `ServerBroadcast` reply.
+- Main menu: Host / Join buttons and an IP field; Start game now starts a single-player session.
+- `Tests/NetworkProbe.cs` — two-process headless test (spawn, position sync both ways, RPC, disconnect).
+- Measurements and network probes are now C# (`Tests/MovementProbe.cs` replaces the GDScript probe).
+
 ## [0.3.0] - 2026-12-23
 
 ### Added

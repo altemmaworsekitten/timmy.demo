@@ -22,7 +22,7 @@ public partial class EnemyStanding : CharacterBody2D
 	public override void _PhysicsProcess(double delta)
 	{
 		var player = GetTree().GetFirstNodeInGroup("player") as TimmyPlayer;
-		if (player == null)
+		if (player == null || !player.IsLocal)
 			return;
 
 		bool visible = CanSee(player);
@@ -55,7 +55,7 @@ public partial class EnemyStanding : CharacterBody2D
 
 	private void OnAttackZoneBodyEntered(Node2D body)
 	{
-		if (body is TimmyPlayer player && CanSee(player))
+		if (body is TimmyPlayer player && player.IsLocal && CanSee(player))
 			player.TakeDamage(Damage);
 	}
 }

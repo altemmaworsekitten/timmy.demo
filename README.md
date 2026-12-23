@@ -11,6 +11,7 @@
 | Walk | `W` `A` `S` `D` |
 | Run | `Shift` + `W` `A` `S` `D` |
 | Pause / resume | `Esc` |
+| Network action | `E` |
 
 Movement is eight-directional (`Input.GetVector` normalizes diagonals). The animation is picked by the dominant axis: left/right uses `walk` with `FlipH` for left, down uses `walk_forward`, up uses `walk_backward`, and standing uses `idle`. Running reuses `walk` sped up through `SpeedScale`.
 
@@ -25,9 +26,30 @@ Pickups share one `PickupItem` script with an `ItemType` export: coins (+10 scor
 The HUD (`UI.tscn`, `Control + CanvasLayer`) tracks health, shield and score through the player's `StatsChanged` signal; the bars are scaled to 100. The game starts in `MainMenu.tscn`; dying stores the final coin score in `GameStats.FinalScore`, opens `GameOver.tscn`, which shows it and offers Retry / Main Menu, driven by a `GameState` enum. `Esc` pauses and resumes the game through `PauseHandler`, which toggles `SceneTree.paused`; while paused a full-screen `PauseOverlay` is shown (it keeps processing input so `Esc` resumes).
 
 
+## Multiplayer
+Main menu has **Host** (port 7777) and **Join** (IP field, `127.0.0.1` by default). The server spawns a player for every peer through `MultiplayerSpawner`; each client owns its own player (`MultiplayerAuthority` = peer id) and only simulates it locally. Position, animation, frame and sprite flip are replicated with `MultiplayerSynchronizer`; `E` sends an `any_peer` RPC that the server validates against the sender id and answers with a broadcast. Level items (coins, pickups, traps) are per-peer and are not replicated — only players are.
+
+<longcat_arg_value>
+
+Run two copies:
+
+```bash
+# copy 1
+godot --path . res://MainScene.tscn   # then Host
+# copy 2
+godot --path . res://MainScene.tscn   # then Join -> 127.0.0.1
+```
+
+Headless check (two processes, prints `PROBE ...`):
+
+```bash
+godot --headless res://Tests/NetworkProbe.tscn -- --host
+godot --headless res://Tests/NetworkProbe.tscn -- --join
+```
+
 ## Measurements
 
-`Tests/movement_probe.gd` (run with `godot --headless res://Tests/MovementProbe.tscn`) checks the 2D maths:
+`Tests/MovementProbe.cs` (run with `godot --headless res://Tests/MovementProbe.tscn`) checks the 2D maths:
 
 | Check | Result |
 | --- | --- |
@@ -44,6 +66,8 @@ The HUD (`UI.tscn`, `Control + CanvasLayer`) tracks health, shield and score thr
 Prebuilt Windows and Linux builds can be downloaded from the [Releases](../../releases) section.
 
 ## Versions
+
+**0.4.0** — two-player multiplayer: host/join menu, server-side spawn, position synchronization, validated RPC.
 
 **0.3.0** — sight cone for cyclops guards, smoothed camera, movement measurements.
 

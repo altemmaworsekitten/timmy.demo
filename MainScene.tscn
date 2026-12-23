@@ -1,9 +1,5 @@
 [gd_scene format=4]
 
-[ext_resource type="Texture2D" path="res://Assets/Sprite/Timmy/frames/walk_grid.png" id="1_rpqi1"]
-[ext_resource type="Script" path="res://Scripts/TimmyPlayer.cs" id="1_uxrcv"]
-[ext_resource type="Texture2D" path="res://Assets/Sprite/Timmy/frames/walkBackward_grid.png" id="2_uxrcv"]
-[ext_resource type="Texture2D" path="res://Assets/Sprite/Timmy/frames/walkingForward_grid.png" id="3_rf2cd"]
 [ext_resource type="Script" path="res://Scripts/Main.cs" id="4_main"]
 [ext_resource type="TileSet" path="res://Assets/Tiles/TileSet.tres" id="6_8s4c3"]
 [ext_resource type="PackedScene" path="res://Scenes/Chest.tscn" id="7_3slyh"]
@@ -21,228 +17,8 @@
 [ext_resource type="PackedScene" path="res://Scenes/UI.tscn" id="19_ui"]
 [ext_resource type="PackedScene" path="res://Scenes/AcidTrap.tscn" id="20_acid"]
 [ext_resource type="Script" path="res://Scripts/PauseHandler.cs" id="21_pause"]
+[ext_resource type="Script" path="res://Scripts/NetworkLevel.cs" id="22_netlevel"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_rpqi1"]
-size = Vector2(60, 120)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_a814b"]
-atlas = ExtResource("1_rpqi1")
-region = Rect2(640, 0, 320, 320)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_5crlr"]
-atlas = ExtResource("1_rpqi1")
-region = Rect2(0, 0, 320, 320)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_hbc2u"]
-atlas = ExtResource("1_rpqi1")
-region = Rect2(320, 0, 320, 320)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_torvr"]
-atlas = ExtResource("1_rpqi1")
-region = Rect2(640, 0, 320, 320)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_8xkvn"]
-atlas = ExtResource("1_rpqi1")
-region = Rect2(960, 0, 320, 320)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_p5x2j"]
-atlas = ExtResource("1_rpqi1")
-region = Rect2(0, 320, 320, 320)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_yvb8b"]
-atlas = ExtResource("1_rpqi1")
-region = Rect2(320, 320, 320, 320)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_3hf6u"]
-atlas = ExtResource("1_rpqi1")
-region = Rect2(640, 320, 320, 320)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_4mcbk"]
-atlas = ExtResource("2_uxrcv")
-region = Rect2(0, 0, 320, 320)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_mctxq"]
-atlas = ExtResource("2_uxrcv")
-region = Rect2(320, 0, 320, 320)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_nm5af"]
-atlas = ExtResource("2_uxrcv")
-region = Rect2(640, 0, 320, 320)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_x0cd2"]
-atlas = ExtResource("2_uxrcv")
-region = Rect2(960, 0, 320, 320)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_8s4c3"]
-atlas = ExtResource("2_uxrcv")
-region = Rect2(0, 320, 320, 320)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_3slyh"]
-atlas = ExtResource("2_uxrcv")
-region = Rect2(320, 320, 320, 320)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_xtmsi"]
-atlas = ExtResource("2_uxrcv")
-region = Rect2(640, 320, 320, 320)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_anuui"]
-atlas = ExtResource("2_uxrcv")
-region = Rect2(960, 320, 320, 320)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_8qg48"]
-atlas = ExtResource("2_uxrcv")
-region = Rect2(0, 640, 320, 320)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_1ms6g"]
-atlas = ExtResource("2_uxrcv")
-region = Rect2(320, 640, 320, 320)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_h86nx"]
-atlas = ExtResource("3_rf2cd")
-region = Rect2(0, 0, 320, 320)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_7jkkr"]
-atlas = ExtResource("3_rf2cd")
-region = Rect2(320, 0, 320, 320)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_amtbh"]
-atlas = ExtResource("3_rf2cd")
-region = Rect2(640, 0, 320, 320)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_obg7t"]
-atlas = ExtResource("3_rf2cd")
-region = Rect2(960, 0, 320, 320)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_v3bin"]
-atlas = ExtResource("3_rf2cd")
-region = Rect2(0, 320, 320, 320)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_6dw4c"]
-atlas = ExtResource("3_rf2cd")
-region = Rect2(320, 320, 320, 320)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_cxdnd"]
-atlas = ExtResource("3_rf2cd")
-region = Rect2(640, 320, 320, 320)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_ro037"]
-atlas = ExtResource("3_rf2cd")
-region = Rect2(960, 320, 320, 320)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_lppff"]
-atlas = ExtResource("3_rf2cd")
-region = Rect2(0, 640, 320, 320)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_5o6vq"]
-atlas = ExtResource("3_rf2cd")
-region = Rect2(320, 640, 320, 320)
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_3mqji"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_a814b")
-}],
-"loop": 1,
-"name": &"idle",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_5crlr")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_hbc2u")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_torvr")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_8xkvn")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_p5x2j")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_yvb8b")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_3hf6u")
-}],
-"loop": 1,
-"name": &"walk",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_4mcbk")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_mctxq")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_nm5af")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_x0cd2")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_8s4c3")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_3slyh")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_xtmsi")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_anuui")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_8qg48")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_1ms6g")
-}],
-"loop": 1,
-"name": &"walk_backward",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_h86nx")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_7jkkr")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_amtbh")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_obg7t")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_v3bin")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_6dw4c")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_cxdnd")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_ro037")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_lppff")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_5o6vq")
-}],
-"loop": 1,
-"name": &"walk_forward",
-"speed": 5.0
-}]
 
 [sub_resource type="Curve2D" id="Curve2D_patrol"]
 _data = {
@@ -253,24 +29,13 @@ point_count = 4
 [node name="main" type="Node2D" unique_id=2032916629]
 script = ExtResource("4_main")
 
-[node name="Timmy_player" type="CharacterBody2D" parent="." groups=["player"] unique_id=420563801]
-z_index = 1
-collision_layer = 2
-collision_mask = 5
-script = ExtResource("1_uxrcv")
+[node name="Players" type="Node2D" parent="."]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Timmy_player" unique_id=1529009088]
-position = Vector2(0, 0)
-shape = SubResource("RectangleShape2D_rpqi1")
+[node name="Spawner" type="MultiplayerSpawner" parent="."]
+spawn_path = NodePath("../Players")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Timmy_player" unique_id=493217908]
-scale = Vector2(0.45, 0.45)
-sprite_frames = SubResource("SpriteFrames_3mqji")
-animation = &"idle"
-frame_progress = 0.33196902
-
-[node name="Camera2D" type="Camera2D" parent="Timmy_player" unique_id=689194813]
-position_smoothing_enabled = true
+[node name="NetworkLevel" type="Node" parent="."]
+script = ExtResource("22_netlevel")
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1326274204]
 position = Vector2(-960, -540)

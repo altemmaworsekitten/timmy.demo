@@ -1,3 +1,4 @@
+using System;
 using Godot;
 using System.Collections.Generic;
 
@@ -24,6 +25,9 @@ public partial class TimmyPlayer : CharacterBody2D
 	private double _speedBoostRemaining;
 	public double SpeedBoostRemaining => _speedBoostRemaining;
 
+	/// <summary>Локальный ли игрок: его authority совпадает с id этого пира.</summary>
+	public bool IsLocal => IsMultiplayerAuthority();
+
 	private static readonly Dictionary<Vector2, StringName> WalkAnim = new()
 	{
 		{ Vector2.Right, "walk" },
@@ -38,6 +42,17 @@ public partial class TimmyPlayer : CharacterBody2D
 
 	private Vector2 _facing = Vector2.Down;
 
+	public override void _EnterTree()
+	{
+		base._EnterTree();
+		// Спавнер называет узел "Player<peer id>" до добавления в дерево,
+		// поэтому клиент может восстановить свой authority здесь, а не в _Ready.
+		string name = Name.ToString();
+		if (name.StartsWith("Player", StringComparison.Ordinal)
+			&& int.TryParse(name.Substring("Player".Length), out int peerId))
+			SetMultiplayerAuthority(peerId);
+	}
+
 	public override void _Ready()
 	{
 		_health = MaxHealth;
@@ -49,10 +64,15 @@ public partial class TimmyPlayer : CharacterBody2D
 		_camera.LimitTop = (int)MapBounds.Position.Y;
 		_camera.LimitRight = (int)MapBounds.End.X;
 		_camera.LimitBottom = (int)MapBounds.End.Y;
+		// Камера только у локального игрока: иначе камеры дерутся за экран.
+		_camera.Enabled = IsLocal;
 	}
 
 	public override void _PhysicsProcess(double delta)
 	{
+		if (!IsLocal)
+			return;
+
 		if (_invulnerabilityRemaining > 0.0)
 		{
 			_invulnerabilityRemaining -= delta;
@@ -80,10 +100,16 @@ public partial class TimmyPlayer : CharacterBody2D
 			_facing = SnapDirection(input);
 			Play(WalkAnim[_facing]);
 		}
+
+		if (Input.IsActionJustPressed("interact"))
+			Rpc(nameof(NetworkAction), "interact");
 	}
 
 	public override void _Process(double delta)
 	{
+		if (!IsLocal)
+			return;
+
 		// Плавное следование камеры: экспоненциальное сглаживание, не зависит от FPS.
 		float t = 1f - Mathf.Exp(-CameraSmoothing * (float)delta);
 		_camera.Position = _camera.Position.Lerp(Vector2.Zero, t);
@@ -161,6 +187,21 @@ public partial class TimmyPlayer : CharacterBody2D
 			GD.Print($"Speed boost ended (speed back to {Speed})");
 			UpdateStats();
 		}
+	}
+
+	[Rpc(MultiplayerApi.RpcMode.AnyPeer, CallLocal = true, TransferMode = MultiplayerPeer.TransferModeEnum.Reliable)]
+	public void NetworkAction(string action)
+	{
+		int sender = Multiplayer.GetRemoteSenderId();
+		GD.Print($"[rpc] {action} from {sender}, authority={GetMultiplayerAuthority()}");
+		if (!Multiplayer.IsServer())
+			return;
+		if (sender != GetMultiplayerAuthority())
+		{
+			GD.Print($"[rpc] rejected: {sender} does not own this player ({GetMultiplayerAuthority()})");
+			return;
+		}
+		GetNode<NetworkManager>("/root/NetworkManager").ServerBroadcast($"{sender} did {action}");
 	}
 
 	private void Play(StringName animName)

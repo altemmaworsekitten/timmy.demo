@@ -7,7 +7,14 @@ public partial class Main : Node
 
 	public override void _Ready()
 	{
-		_player = GetTree().GetFirstNodeInGroup("player") as TimmyPlayer;
+		foreach (var node in GetTree().GetNodesInGroup("player"))
+		{
+			if (node is TimmyPlayer p && p.IsLocal)
+			{
+				_player = p;
+				break;
+			}
+		}
 		if (_player != null)
 			_player.Died += OnPlayerDied;
 	}

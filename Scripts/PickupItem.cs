@@ -15,7 +15,7 @@ public partial class PickupItem : Area2D
 
 	private void OnBodyEntered(Node2D body)
 	{
-		if (body is TimmyPlayer player)
+		if (body is TimmyPlayer player && player.IsLocal)
 		{
 			ApplyEffect(player);
 			AnimateAndRemove();

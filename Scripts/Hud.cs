@@ -22,7 +22,14 @@ public partial class Hud : Control
 		_coinLabel = GetNode<Label>("CanvasLayer/Items/Labels/coin");
 		_speedLabel = GetNode<Label>("CanvasLayer/speed_label");
 
-		_player = GetTree().GetFirstNodeInGroup("player") as TimmyPlayer;
+		foreach (var node in GetTree().GetNodesInGroup("player"))
+		{
+			if (node is TimmyPlayer p && p.IsLocal)
+			{
+				_player = p;
+				break;
+			}
+		}
 		if (_player == null)
 			return;
 		_player.StatsChanged += UpdateUi;

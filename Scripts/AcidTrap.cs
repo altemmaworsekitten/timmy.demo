@@ -16,7 +16,7 @@ public partial class AcidTrap : Area2D
 		if (_triggered)
 			return;
 
-		if (body is TimmyPlayer player)
+		if (body is TimmyPlayer player && player.IsLocal)
 		{
 			_triggered = true;
 			player.TakeDamage(Damage);
