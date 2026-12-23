@@ -8,6 +8,7 @@ public partial class TimmyPlayer : CharacterBody2D
 	[Export] public Rect2 MapBounds { get; set; } = new(-960, -540, 1920, 1080);
 	[Export] public int MaxHealth { get; set; } = 100;
 	[Export] public double InvulnerabilityDuration { get; set; } = 1.0;
+	[Export] public float CameraSmoothing { get; set; } = 8f;
 
 	[Signal] public delegate void StatsChangedEventHandler();
 	[Signal] public delegate void DiedEventHandler();
@@ -83,6 +84,10 @@ public partial class TimmyPlayer : CharacterBody2D
 
 	public override void _Process(double delta)
 	{
+		// Плавное следование камеры: экспоненциальное сглаживание, не зависит от FPS.
+		float t = 1f - Mathf.Exp(-CameraSmoothing * (float)delta);
+		_camera.Position = _camera.Position.Lerp(Vector2.Zero, t);
+
 		if (_speedBoostRemaining <= 0.0)
 			return;
 

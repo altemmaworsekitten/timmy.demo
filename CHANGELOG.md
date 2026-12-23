@@ -12,6 +12,14 @@ All notable changes to this project. The format is based on [Keep a Changelog](h
 - Game Over score: the final coin score is stored in `GameStats.FinalScore` on death and displayed by `GameOver.tscn` / `GameOver.cs`.
 - Pause: `Scripts/PauseHandler.cs` toggles `SceneTree.paused` with `Esc` and shows/hides the `PauseOverlay` pause UI in `UI.tscn`.
 
+## [0.3.0] - 2026-12-23
+
+### Added
+
+- Sight cone for cyclops guards: `EnemyStanding.CanSee()` only attacks when the player is inside the cone (`SightRange = 90`, `FovDeg = 90`), checked with `dot(forward, dir) >= cos(fov/2)`; the guard turns toward the player while the player is visible.
+- Smoothed camera: `TimmyPlayer.CameraSmoothing` (default 8) follows with `1 - exp(-k*delta)`, so the follow speed does not depend on the frame rate.
+- Measurements: `Tests/movement_probe.gd` (headless) prints diagonal/axis distance, cone checks and camera offset at 30/144 FPS; results are in the README.
+
 ## [0.2.0] - 2026-12-16
 
 ### Added
