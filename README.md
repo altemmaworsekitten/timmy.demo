@@ -29,7 +29,6 @@ The HUD (`UI.tscn`, `Control + CanvasLayer`) tracks health, shield and score thr
 ## Multiplayer
 Main menu has **Host** (port 7777) and **Join** (IP field, `127.0.0.1` by default). The server spawns a player for every peer through `MultiplayerSpawner`; each client owns its own player (`MultiplayerAuthority` = peer id) and only simulates it locally. Position, animation, frame and sprite flip are replicated with `MultiplayerSynchronizer`; `E` sends an `any_peer` RPC that the server validates against the sender id and answers with a broadcast. Level items (coins, pickups, traps) are per-peer and are not replicated — only players are.
 
-<longcat_arg_value>
 
 Run two copies:
 
