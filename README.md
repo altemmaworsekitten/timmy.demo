@@ -2,7 +2,7 @@
 
 2D demo made with Godot 4 + C#
 
-**Version: 0.3.0** · Godot 4.8 (.NET) · C#
+**Version: 0.4.0** · Godot 4.8 (.NET) · C#
 
 ## Controls
 
@@ -59,6 +59,13 @@ godot --headless res://Tests/NetworkProbe.tscn -- --join
 | Sight cone: in front (50 px) | `CanSee = true` |
 | Sight cone: in front, 140 px (out of range) | `CanSee = false` |
 | Camera offset after 1 s, 30 FPS / 144 FPS | 0.102 px / 0.080 px |
+
+## Requirements
+
+- Godot **4.8** Mono/.NET build to open the project.
+- Git LFS: textures are tracked through LFS (`.gitattributes`). After cloning,
+  install Git LFS and run `git lfs pull`; otherwise the files come back as
+  pointer stubs.
 
 ## Running
 

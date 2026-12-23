@@ -4,3 +4,12 @@
 
 # Exported builds and release archives
 Build/
+*.zip
+
+# Editors and logs
+.idea/
+.vscode/
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
