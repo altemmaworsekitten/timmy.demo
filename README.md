@@ -4,6 +4,20 @@
 
 **Version: 0.4.0** · Godot 4.8 (.NET) · C#
 
+## Питч
+
+**Питч (30 сек):** «Timmy — 2D-аркада в подземелье на Godot 4.8 (.NET): ведите героя
+через ловушки, собирайте монеты и зелья, уклоняйтесь от шипов, кислоты и циклопов.
+Уникальность: у стражей есть конус обзора — они бьют только спереди, а клавиша `E`
+включает мультиплеер на двоих с репликацией позиции. Статус: играбельный билд 0.4.0,
+Windows и Linux.»
+
+**Core loop:** «двигайся → уклоняйся от ловушек и циклопов → собирай монеты и зелья →
+доживи до конца уровня».
+
+**USP:** конус обзора у стражей (`SightRange` / `FovDeg`) и двухигроковый мультиплеер
+(`NetworkManager`, `MultiplayerSynchronizer`).
+
 ## Controls
 
 | Action | Keys |
@@ -66,6 +80,20 @@ godot --headless res://Tests/NetworkProbe.tscn -- --join
 - Git LFS: textures are tracked through LFS (`.gitattributes`). After cloning,
   install Git LFS and run `git lfs pull`; otherwise the files come back as
   pointer stubs.
+
+## Web export
+
+`export_presets.cfg` has a **Web** preset (`build/web/index.html`), but exporting it is
+blocked by the engine:
+
+```
+ERROR: Cannot export project with preset "Web" due to configuration errors:
+Exporting to Web is currently not supported in Godot 4 when using C#/.NET.
+```
+
+Godot 4 .NET has no Web target — the Mono export templates ship no `web_release.zip`.
+A Web build would require porting the game to GDScript (or Godot 3). The Windows and
+Linux presets export normally.
 
 ## Running
 
